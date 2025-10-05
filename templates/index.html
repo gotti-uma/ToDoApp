@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ToDoリスト</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>ToDoリスト</h1>
+  <form action="/add" method="post">
+    <input type="text" name="task" placeholder="タスクを入力" required>
+    <button type="submit">追加</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+      <li>{{ task }} <a href="/delete/{{ loop.index0 }}">削除</a></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
